@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 const services = [
   {
@@ -142,6 +143,31 @@ export default function Services() {
             </motion.div>
           ))}
         </div>
+
+        {/* A2P SMS Compliance Disclosure */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2, duration: 0.7 }}
+          className="mt-16 text-center max-w-[760px] mx-auto px-4"
+        >
+          <p className="text-[12px] text-[#556080] leading-[1.8]">
+            By engaging with our chat widget or submitting a contact form, you consent to receive SMS and email communications from AiM Business Solutions & Consulting regarding our services. Message and data rates may apply. Message frequency varies. Reply STOP to unsubscribe at any time. For assistance, reply HELP or contact us at{" "}
+            <a href="mailto:brandon@aimbizsolutions.com" className="text-[#8899BB] hover:text-cyan-aim transition-colors duration-200">
+              brandon@aimbizsolutions.com
+            </a>
+            . View our{" "}
+            <Link href="/privacy" className="text-[#8899BB] hover:text-cyan-aim transition-colors duration-200">
+              Privacy Policy
+            </Link>{" "}
+            and{" "}
+            <Link href="/terms" className="text-[#8899BB] hover:text-cyan-aim transition-colors duration-200">
+              Terms & Conditions
+            </Link>
+            .
+          </p>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "AiM Business Solutions & Consulting | AI-Powered Business Systems",
@@ -54,6 +55,13 @@ export default function RootLayout({
       <body className="bg-navy text-[#F0F4FF] overflow-x-hidden antialiased">
         <Navbar />
         <main>{children}</main>
+        <Script
+          src="https://widgets.leadconnectorhq.com/loader.js"
+          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="6a0fde47294a01e42fc5ba88"
+          data-source="WEB_USER"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

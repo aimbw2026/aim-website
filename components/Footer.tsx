@@ -6,7 +6,7 @@ const footerLinks = {
     { label: "Business Automation", href: "/#services" },
     { label: "AI Consulting", href: "/#consulting" },
     { label: "Lead Generation", href: "/#services" },
-    { label: "E-Commerce AI", href: "/#services" },
+    { label: "SOP & Operations", href: "/#services" },
   ],
   Company: [
     { label: "About AiM", href: "/#about" },
@@ -14,13 +14,6 @@ const footerLinks = {
     { label: "Digital Products", href: "/#products" },
     { label: "Contact", href: "/#contact" },
     { label: "Careers", href: "/#contact" },
-  ],
-  Resources: [
-    { label: "AI Toolkits", href: "/#products" },
-    { label: "Prompt Packs", href: "/#products" },
-    { label: "SOP Templates", href: "/#products" },
-    { label: "Blog / Insights", href: "/#contact" },
-    { label: "Case Studies", href: "/#contact" },
   ],
 };
 
@@ -59,7 +52,7 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Link columns */}
+          {/* Services & Company link columns */}
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
               <h5 className="text-[13px] font-bold text-[#F0F4FF] tracking-[1px] uppercase mb-5">
@@ -79,6 +72,36 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+
+          {/* Contact Us */}
+          <div className="flex flex-col items-start">
+            <h5 className="text-[13px] font-bold text-[#F0F4FF] tracking-[1px] uppercase mb-5">
+              Contact Us
+            </h5>
+            <ul className="list-none flex flex-col gap-3">
+              <li>
+                <a
+                  href="mailto:brandon@aimbizsolutions.com"
+                  className="text-[14px] text-[#556080] no-underline hover:text-cyan-aim transition-colors duration-200"
+                >
+                  brandon@aimbizsolutions.com
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:9724526658"
+                  className="text-[14px] text-[#556080] no-underline hover:text-cyan-aim transition-colors duration-200"
+                >
+                  972-452-6658
+                </a>
+              </li>
+              <li>
+                <span className="text-[14px] text-[#556080] leading-[1.6]">
+                  539 W. Commerce St. STE 4153<br />Dallas, TX 75208
+                </span>
+              </li>
+            </ul>
+          </div>
         </div>
 
         {/* Bottom bar */}
@@ -87,23 +110,21 @@ export default function Footer() {
           style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
         >
           <p className="text-[13px] text-[#556080]">
-            © 2025 AiM Business Solutions & Consulting. All rights reserved.
+            © 2026 AiM Business Solutions & Consulting. All rights reserved.
           </p>
-          <div className="flex gap-3">
-            {["in", "𝕏", "▶", "◈"].map((icon, i) => (
-              <a
-                key={i}
-                href="#"
-                className="w-10 h-10 rounded-xl flex items-center justify-center text-[16px] text-[#556080] hover:text-blue hover:bg-blue/20 hover:-translate-y-0.5 transition-all duration-300"
-                style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  textDecoration: "none",
-                }}
-              >
-                {icon}
-              </a>
-            ))}
+          <div className="flex gap-4">
+            <Link
+              href="/terms"
+              className="text-[13px] text-[#556080] no-underline hover:text-cyan-aim transition-colors duration-200"
+            >
+              Terms & Conditions
+            </Link>
+            <Link
+              href="/privacy"
+              className="text-[13px] text-[#556080] no-underline hover:text-cyan-aim transition-colors duration-200"
+            >
+              Privacy Policy
+            </Link>
           </div>
         </div>
       </div>
