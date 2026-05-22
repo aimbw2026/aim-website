@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Dark navy background with rounded corners -->
+  <rect width="64" height="64" rx="14" fill="#040D1F"/>
+
+  <!-- Subtle blue glow ring -->
+  <rect width="64" height="64" rx="14" fill="none" stroke="#0066FF" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- "A" - Electric Blue -->
+  <text
+    x="6"
+    y="46"
+    font-family="Inter, Arial Black, sans-serif"
+    font-weight="900"
+    font-size="38"
+    fill="#0066FF"
+    letter-spacing="-2"
+  >A</text>
+
+  <!-- "i" - Electric Blue (body only, no dot — dot drawn separately) -->
+  <text
+    x="28"
+    y="46"
+    font-family="Inter, Arial Black, sans-serif"
+    font-weight="900"
+    font-size="38"
+    fill="#0066FF"
+    letter-spacing="-2"
+  >i</text>
+
+  <!-- Orange glowing dot over the "i" -->
+  <circle cx="33" cy="11" r="4" fill="#FF6B1A"/>
+  <circle cx="33" cy="11" r="6" fill="#FF6B1A" opacity="0.25"/>
+
+  <!-- "M" - Gunmetal / Light slate -->
+  <text
+    x="38"
+    y="46"
+    font-family="Inter, Arial Black, sans-serif"
+    font-weight="900"
+    font-size="38"
+    fill="#B0BDD0"
+    letter-spacing="-2"
+  >M</text>
+</svg>

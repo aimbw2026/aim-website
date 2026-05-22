@@ -1,0 +1,21 @@
+{
+  "name": "AiM Business Solutions & Consulting",
+  "short_name": "AiM",
+  "description": "AI-Powered Business Systems for the Future of Growth",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040D1F",
+  "theme_color": "#0066FF",
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
