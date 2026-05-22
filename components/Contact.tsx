@@ -13,10 +13,26 @@ export default function Contact() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: wire up to your CRM / email service (Resend, Mailchimp, etc.)
-    alert("Message sent! We'll be in touch shortly.");
+    setStatus("sending");
+    try {
+      const res = await fetch("https://formspree.io/f/mwvzodkn", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (res.ok) {
+        setStatus("sent");
+        setForm({ firstName: "", lastName: "", email: "", company: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   const inputStyle = {
@@ -147,10 +163,26 @@ export default function Contact() {
               />
             </div>
 
-            <button type="submit" className="btn-primary w-full justify-center !text-base !py-4">
-              Send Message
-              <Send className="w-4 h-4" />
+            <button
+              type="submit"
+              disabled={status === "sending" || status === "sent"}
+              className="btn-primary w-full justify-center !text-base !py-4"
+              style={{ opacity: status === "sending" ? 0.7 : 1 }}
+            >
+              {status === "sending" ? "Sending…" : status === "sent" ? "✓ Message Sent!" : "Send Message"}
+              {status === "idle" && <Send className="w-4 h-4" />}
             </button>
+
+            {status === "sent" && (
+              <p className="text-center text-[#00E5FF] text-sm mt-4">
+                Thanks! We&apos;ll be in touch within 24 hours.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="text-center text-red-400 text-sm mt-4">
+                Something went wrong. Please try again or email us directly.
+              </p>
+            )}
           </form>
         </motion.div>
 
